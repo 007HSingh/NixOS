@@ -2,7 +2,7 @@ local map = function(mode, lhs, rhs, opts)
 	vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", { silent = true }, opts or {}))
 end
 
-map({ "n", "v" }, "<Space>", "<Nop>")
+map({ "n", "x" }, "<Space>", "<Nop>")
 
 map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
@@ -18,25 +18,21 @@ map("n", "<C-Down>", "<cmd>resize +2<cr>", { desc = "Grow height" })
 map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Shrink width" })
 map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Grow width" })
 
-map("n", "<S-l>", function()
-	require("nvchad.tabufline").next()
-end, { desc = "Next buffer" })
-map("n", "<S-h>", function()
-	require("nvchad.tabufline").prev()
-end, { desc = "Prev buffer" })
+map("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
+map("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev buffer" })
 map("n", "<leader>bd", function()
-	require("nvchad.tabufline").close_buffer()
+	Snacks.bufdelete()
 end, { desc = "Delete buffer" })
 
-map("v", "<", "<gv", { desc = "Indent left" })
-map("v", ">", ">gv", { desc = "Indent right" })
-map("v", "<Tab>", ">gv", { desc = "Indent right" })
-map("v", "<S-Tab>", "<gv", { desc = "Indent left" })
+map("x", "<", "<gv", { desc = "Indent left" })
+map("x", ">", ">gv", { desc = "Indent right" })
+map("x", "<Tab>", ">gv", { desc = "Indent right" })
+map("x", "<S-Tab>", "<gv", { desc = "Indent left" })
 
 map("n", "<A-j>", "<cmd>m .+1<cr>==", { desc = "Move line down" })
 map("n", "<A-k>", "<cmd>m .-2<cr>==", { desc = "Move line up" })
-map("v", "<A-j>", ":m '>+1<cr>gv=gv", { desc = "Move selection down" })
-map("v", "<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
+map("x", "<A-j>", ":m '>+1<cr>gv=gv", { desc = "Move selection down" })
+map("x", "<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 
 map("n", "<Esc>", "<cmd>noh<cr>", { desc = "Clear search" })
 map("n", "n", "nzzzv", { desc = "Next match (centered)" })
@@ -44,11 +40,10 @@ map("n", "N", "Nzzzv", { desc = "Prev match (centered)" })
 
 map("n", "<leader>W", "<cmd>w<cr>", { desc = "Save file" })
 map("n", "<leader>qq", "<cmd>q<cr>", { desc = "Quit window" })
-map("n", "<leader>Q", "<cmd>qa!<cr>", { desc = "Quit all" })
+map("n", "<leader>Q", "<cmd>confirm qa<cr>", { desc = "Quit all" })
 map("n", "Q", "<nop>")
 
-map("v", "p", '"_dP', { desc = "Paste no-yank" })
-map("x", "<leader>p", '"_dP', { desc = "Paste no-yank (x)" })
+map("x", "p", '"_dP', { desc = "Paste no-yank" })
 
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "File explorer" })
 map("n", "<leader>E", "<cmd>NvimTreeFindFile<cr>", { desc = "Reveal in explorer" })
@@ -56,8 +51,8 @@ map("n", "<leader>E", "<cmd>NvimTreeFindFile<cr>", { desc = "Reveal in explorer"
 map("n", [[<C-\>]], "<cmd>ToggleTerm<cr>", { desc = "Toggle terminal" })
 
 map("n", "<leader>a", "<cmd>AerialToggle<cr>", { desc = "Aerial outline" })
-map("n", "{", "<cmd>AerialPrev<cr>", { desc = "Prev symbol" })
-map("n", "}", "<cmd>AerialNext<cr>", { desc = "Next symbol" })
+map("n", "]a", "<cmd>AerialNext<cr>", { desc = "Next symbol" })
+map("n", "[a", "<cmd>AerialPrev<cr>", { desc = "Prev symbol" })
 
 map("n", "<leader>u", "<cmd>UndotreeToggle<cr>", { desc = "Undotree" })
 
@@ -89,7 +84,7 @@ end, { desc = "Search & replace" })
 map("n", "<leader>sw", function()
 	require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } })
 end, { desc = "Search word" })
-map("v", "<leader>sw", function()
+map("x", "<leader>sw", function()
 	require("grug-far").with_visual_selection()
 end, { desc = "Search selection" })
 
@@ -101,12 +96,8 @@ map("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Diff view" })
 map("n", "<leader>gx", "<cmd>DiffviewClose<cr>", { desc = "Close diff" })
 map("n", "<leader>gh", "<cmd>DiffviewFileHistory<cr>", { desc = "File history" })
 
-map({ "n", "v" }, "<leader>gy", function()
-	require("gitlinker").get_buf_line_url({ action_callback = require("gitlinker.actions").copy_to_clipboard })
-end, { desc = "Git: copy line URL" })
-map("n", "<leader>gY", function()
-	require("gitlinker").get_repo_url({ action_callback = require("gitlinker.actions").open_in_browser })
-end, { desc = "Git: open repo in browser" })
+map({ "n", "x" }, "<leader>gy", "<cmd>GitLink<cr>", { desc = "Git: copy line URL" })
+map({ "n", "x" }, "<leader>gY", "<cmd>GitLink!<cr>", { desc = "Git: open in browser" })
 
 map("n", "<leader>qs", function()
 	require("persistence").load()
@@ -118,8 +109,12 @@ map("n", "<leader>qd", function()
 	require("persistence").stop()
 end, { desc = "Stop session" })
 
-map("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
-map("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+map("n", "[d", function()
+	vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "Prev diagnostic" })
+map("n", "]d", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "Next diagnostic" })
 map("n", "<leader>cl", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "<leader>xq", vim.diagnostic.setloclist, { desc = "Diagnostics loclist" })
 
@@ -138,9 +133,16 @@ map("n", "<leader>tf", function()
 	vim.g.disable_format_on_save = not vim.g.disable_format_on_save
 	vim.notify("Format on save: " .. (vim.g.disable_format_on_save and "off" or "on"))
 end, { desc = "Toggle format on save" })
+
+local saved_virtual_text
 map("n", "<leader>tl", function()
-	local cur = vim.diagnostic.config().virtual_lines
-	vim.diagnostic.config({ virtual_lines = not cur })
+	local cfg = vim.diagnostic.config()
+	if cfg.virtual_lines then
+		vim.diagnostic.config({ virtual_lines = false, virtual_text = saved_virtual_text or true })
+	else
+		saved_virtual_text = cfg.virtual_text
+		vim.diagnostic.config({ virtual_lines = true, virtual_text = false })
+	end
 end, { desc = "Toggle diagnostic virtual lines" })
 
 map("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Find files" })
@@ -196,7 +198,7 @@ end, { desc = "REPL" })
 map("n", "<leader>dl", function()
 	require("dap").run_last()
 end, { desc = "Run last" })
-map({ "n", "v" }, "<leader>dh", function()
+map({ "n", "x" }, "<leader>dh", function()
 	require("dap.ui.widgets").hover()
 end, { desc = "Inspect (hover)" })
 map("n", "<leader>dp", function()
@@ -268,10 +270,14 @@ map("n", "]t", function()
 	require("neotest").jump.next({ status = "failed" })
 end, { desc = "Test: next failed" })
 
-map("n", "<leader>jHn", function()
-	vim.cmd("edit " .. vim.fn.getcwd() .. "/scratch.http")
-end, { desc = "HTTP: open scratch file" })
-
-map("n", "<leader>jD", "<cmd>DBUIToggle<cr>", { desc = "Database: toggle UI" })
+map("n", "<leader>jDt", "<cmd>DBUIToggle<cr>", { desc = "Database: toggle UI" })
 map("n", "<leader>jDa", "<cmd>DBUIAddConnection<cr>", { desc = "Database: add connection" })
 map("n", "<leader>jDf", "<cmd>DBUIFindBuffer<cr>", { desc = "Database: find buffer" })
+
+-- flash.nvim
+map({ "n", "x", "o" }, "s", function()
+	require("flash").jump()
+end, { desc = "Flash: jump" })
+map({ "n", "x", "o" }, "S", function()
+	require("flash").treesitter()
+end, { desc = "Flash: treesitter" })

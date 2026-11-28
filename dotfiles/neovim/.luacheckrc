@@ -1,2 +1,2 @@
 std = "luajit"
-globals = { "vim" }
+globals = { "vim", "Snacks" }

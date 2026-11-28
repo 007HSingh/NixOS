@@ -2,31 +2,38 @@ require("options")
 require("keymaps")
 require("autocmds")
 
-vim.g.base46_cache = vim.fn.stdpath("data") .. "/base46/"
-vim.fn.mkdir(vim.fn.stdpath("data") .. "/nvnotify1", "p")
-
--- Load local modules before lazy.nvim has added the config directory to runtimepath.
-package.path = vim.fn.stdpath("config") .. "/lua/?.lua;" .. package.path
-
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.uv.fs_stat(lazypath) then
-	-- Bootstrap lazy.nvim on first launch; subsequent launches use the local checkout.
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable",
-		lazypath,
-	})
+-- Plugins are provided by Nix via a linkFarm at $NVIM_NIX_PLUGINS.
+-- lazy.nvim's dev mode maps plugin names to that directory.
+local nixPlugins = vim.env.NVIM_NIX_PLUGINS
+if not nixPlugins then
+	error("NVIM_NIX_PLUGINS not set — run Neovim through the Nix wrapper")
 end
-vim.opt.rtp:prepend(lazypath)
+vim.opt.rtp:prepend(nixPlugins .. "/lazy.nvim")
 
-local specs = vim.list_extend({ { import = "plugins" } }, require("chadrc").plugins)
-require("lazy").setup(specs, {
+require("lazy").setup({
+	{ import = "plugins.ui" },
+	{ import = "plugins.navigation" },
+	{ import = "plugins.editor" },
+	{ import = "plugins.treesitter" },
+	{ import = "plugins.lsp" },
+	{ import = "plugins.git" },
+	{ import = "plugins.debug" },
+	{ import = "plugins.tools" },
+}, {
 	defaults = { lazy = true },
-	install = { colorscheme = { "habamax" } },
+	install = {
+		missing = false,
+		colorscheme = { "catppuccin-mocha", "habamax" },
+	},
 	checker = { enabled = false },
+	change_detection = { enabled = false },
+	pkg = { enabled = false },
+	rocks = { enabled = false },
+	dev = {
+		path = nixPlugins,
+		patterns = { "." },
+		fallback = true,
+	},
 	performance = {
 		rtp = {
 			disabled_plugins = { "gzip", "netrwPlugin", "tarPlugin", "tohtml", "tutor", "zipPlugin" },
@@ -34,5 +41,3 @@ require("lazy").setup(specs, {
 	},
 	ui = { border = "single" },
 })
-
-require("chadrc").load()

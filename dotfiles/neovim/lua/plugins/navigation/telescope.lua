@@ -3,7 +3,7 @@ return {
 	version = "*",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
-		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+		{ "nvim-telescope/telescope-fzf-native.nvim" },
 		"nvim-telescope/telescope-ui-select.nvim",
 		"nvim-telescope/telescope-file-browser.nvim",
 	},
@@ -12,7 +12,7 @@ return {
 		local telescope = require("telescope")
 		telescope.setup({
 			defaults = {
-				prompt_prefix = "   ",
+				prompt_prefix = "   ",
 				selection_caret = " ",
 				entry_prefix = " ",
 				layout_strategy = "horizontal",
@@ -40,7 +40,7 @@ return {
 					override_file_sorter = true,
 					case_mode = "smart_case",
 				},
-				file_browser = { hijack_netrw = true },
+				file_browser = { hijack_netrw = false },
 				ui_select = { require("telescope.themes").get_dropdown({}) },
 			},
 		})
