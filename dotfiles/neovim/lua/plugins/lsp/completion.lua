@@ -40,10 +40,10 @@ return {
 					"path",
 					"snippets",
 					"buffer",
-					"lazydev",
 				},
 
 				per_filetype = {
+					lua = { "lazydev", "lsp", "path", "snippets", "buffer" },
 					sql = { "dadbod", "lsp", "buffer" },
 					mysql = { "dadbod", "lsp", "buffer" },
 					plsql = { "dadbod", "lsp", "buffer" },
@@ -60,11 +60,6 @@ return {
 						name = "Snippets",
 						module = "blink.cmp.sources.snippets",
 						score_offset = 4,
-					},
-
-					cmdline = {
-						name = "Cmdline",
-						module = "blink.cmp.sources.cmdline",
 					},
 
 					path = {
@@ -106,6 +101,13 @@ return {
 					},
 				},
 
+				menu = {
+					border = "single",
+					draw = {
+						columns = { { "kind_icon" }, { "label", "label_description", gap = 1 } },
+					},
+				},
+
 				documentation = {
 					auto_show = true,
 					auto_show_delay_ms = 200,
@@ -137,9 +139,5 @@ return {
 				implementation = "lua",
 			},
 		},
-		config = function(_, opts)
-			opts.completion.menu = require("nvchad.blink").menu
-			require("blink.cmp").setup(opts)
-		end,
 	},
 }

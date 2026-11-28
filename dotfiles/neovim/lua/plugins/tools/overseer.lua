@@ -1,6 +1,15 @@
 return {
 	"stevearc/overseer.nvim",
-	cmd = { "OverseerRun", "OverseerToggle", "OverseerBuild", "OverseerInfo", "OverseerTaskAction" },
+	cmd = {
+		"OverseerRun",
+		"OverseerToggle",
+		"OverseerBuild",
+		"OverseerInfo",
+		"OverseerTaskAction",
+		"OverseerLoadBundle",
+		"OverseerSaveBundle",
+		"OverseerQuickAction",
+	},
 	config = function()
 		local overseer = require("overseer")
 
@@ -82,7 +91,7 @@ return {
 		}
 
 		local function is_server_task(name)
-			return name:find("bootRun") ~= nil or name:find("spring-boot:run") ~= nil
+			return name:find("bootRun") ~= nil or name:find("spring%-boot:run") ~= nil
 		end
 
 		local function gradle_builder(name, args)
@@ -96,7 +105,6 @@ return {
 				return {
 					name = name,
 					cmd = "bash",
-					-- Stop the server process group when Overseer stops this task.
 					args = { "-c", "trap 'kill 0' SIGTERM SIGINT; " .. shell_args .. " & wait" },
 					components = {
 						{ "on_output_quickfix", open_on_exit = "failure" },
@@ -137,7 +145,10 @@ return {
 			{ name = "Maven: test", args = { "test" } },
 			{ name = "Maven: spring-boot:run", args = { "spring-boot:run" } },
 			{ name = "Maven: spring-boot:run (dev)", args = { "spring-boot:run", "-Dspring-boot.run.profiles=dev" } },
-			{ name = "Maven: spring-boot:run (prod)", args = { "spring-boot:run", "-Dspring-boot.run.profiles=prod" } },
+			{
+				name = "Maven: spring-boot:run (prod)",
+				args = { "spring-boot:run", "-Dspring-boot.run.profiles=prod" },
+			},
 			{
 				name = "Maven: spring-boot:run (debug :5005)",
 				args = {
@@ -166,7 +177,6 @@ return {
 						return {
 							name = name,
 							cmd = "bash",
-							-- Stop the server process group when Overseer stops this task.
 							args = { "-c", "trap 'kill 0' SIGTERM SIGINT; " .. shell_args .. " & wait" },
 							components = {
 								{ "on_output_quickfix", open_on_exit = "failure" },
@@ -216,7 +226,6 @@ return {
 				return {
 					name = "Spring Boot: run",
 					cmd = "bash",
-					-- Stop the server process group when Overseer stops this task.
 					args = { "-c", "trap 'kill 0' SIGTERM SIGINT; " .. shell_args .. " & wait" },
 				}
 			end,

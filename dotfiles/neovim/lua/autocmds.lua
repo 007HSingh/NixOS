@@ -22,7 +22,9 @@ autocmd("BufReadPost", {
 autocmd("VimResized", {
 	group = augroup("AutoResize", { clear = true }),
 	callback = function()
+		local tab = vim.fn.tabpagenr()
 		vim.cmd("tabdo wincmd =")
+		vim.cmd("tabnext " .. tab)
 	end,
 })
 
@@ -72,6 +74,15 @@ autocmd("FileType", {
 })
 
 autocmd("FileType", {
+	group = augroup("HyphenKeyword", { clear = true }),
+	pattern = { "css", "scss", "html", "yaml" },
+	callback = function()
+		vim.opt_local.iskeyword:append("-")
+	end,
+})
+
+autocmd("FileType", {
+	group = augroup("GitNoSession", { clear = true }),
 	pattern = { "gitcommit", "gitrebase" },
 	callback = function()
 		-- Git's temporary buffers should not be restored as editing sessions.
@@ -93,9 +104,6 @@ autocmd("BufWritePre", {
 		end
 		local ok, conform = pcall(require, "conform")
 		if not ok then
-			return
-		end
-		if #conform.list_formatters(args.buf) == 0 then
 			return
 		end
 		conform.format({ bufnr = args.buf, timeout_ms = 2000, lsp_format = "fallback" })
