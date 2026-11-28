@@ -96,7 +96,7 @@ in
         enable = true;
         enableZshIntegration = true;
         settings = {
-          format = "$directory$git_branch$git_status$nix_shell$python$rust$battery$cmd_duration$line_break$character";
+          format = "$directory$git_branch$git_status$nix_shell$python$rust$java$kotlin$golang$battery$cmd_duration$line_break$character";
           right_format = "$time";
           scan_timeout = 100;
           command_timeout = 500;
@@ -153,20 +153,48 @@ in
           };
 
           python = {
-            symbol = " ";
+            symbol = " ";
             style = "bold yellow";
             format = "[$symbol$version]($style) ";
             detect_files = [
               "requirements.txt"
               ".python-version"
               "pyproject.toml"
+              "setup.py"
+              "setup.cfg"
               "Pipfile"
+              "tox.ini"
+              ".venv"
+            ];
+            detect_extensions = [ "py" ];
+            detect_folders = [
+              ".venv"
+              "venv"
+              "__pycache__"
             ];
           };
 
           rust = {
-            symbol = " ";
+            symbol = " ";
             style = "bold peach";
+            format = "[$symbol$version]($style) ";
+          };
+
+          java = {
+            symbol = " ";
+            style = "bold red";
+            format = "[$symbol$version]($style) ";
+          };
+
+          kotlin = {
+            symbol = " ";
+            style = "bold mauve";
+            format = "[$symbol$version]($style) ";
+          };
+
+          golang = {
+            symbol = " ";
+            style = "bold sky";
             format = "[$symbol$version]($style) ";
           };
 
@@ -259,20 +287,53 @@ in
         settings = {
           auto_sync = false;
           update_check = false;
+
+          # Search behaviour
           search_mode = "fuzzy";
-          filter_mode = "global";
-          filter_mode_shell_up_key_binding = "session";
+          search_mode_shell_up_key_binding = "prefix";
+
+          # Filtering
+          filter_mode = "workspace";
+          filter_mode_shell_up_key_binding = "directory";
+
+          # UI
           style = "compact";
+          inline_height = 20;
+          invert = false;
           show_preview = true;
           max_preview_height = 4;
           show_help = false;
+
+          # Behaviour
+          enter_accept = true;
+          store_failed = false;
+
+          # Noise filtering
           history_filter = [
             "^ls$"
+            "^ls "
             "^cd$"
+            "^cd "
             "^pwd$"
             "^exit$"
             "^clear$"
+            "^history$"
           ];
+          cwd_filter = [
+            "/.ssh"
+            "^/tmp"
+          ];
+
+          # Columns
+          ui = {
+            columns = [
+              "exit"
+              "duration"
+              { type = "directory"; width = 25; }
+              "command"
+            ];
+            syntax_highlight = true;
+          };
         };
       };
 
@@ -307,7 +368,7 @@ in
       kitty = {
         enable = true;
         font = {
-          name = "Maple Mono NF";
+          name = "JetBrainsMono Nerd Font";
           size = 12;
         };
         settings = {
