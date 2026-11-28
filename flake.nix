@@ -64,7 +64,6 @@
       imports = [
         ./nix/nixos.nix
         ./nix/modules.nix
-        ./nix/dev.nix
       ];
 
       perSystem =
