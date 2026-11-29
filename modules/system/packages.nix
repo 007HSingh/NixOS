@@ -19,11 +19,9 @@ in
       git
       file
       xdg-utils
-      file-roller
       ddcutil
       ddcutil-service
 
-      xwayland-satellite
       wayclip
       brightnessctl
       cliphist

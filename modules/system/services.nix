@@ -24,9 +24,8 @@ in
         enable = true;
         package = pkgs.gvfs;
       };
-      tumbler.enable = true;
       udisks2.enable = true;
-      gnome.gnome-keyring.enable = true;
+      oo7.enable = true;
     };
 
     systemd.oomd.enable = true;

@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -14,11 +15,17 @@ in
 
   config = lib.mkIf cfg.enable {
     services = {
-      displayManager.ly = {
-        enable = true;
-        settings = {
-          animation = "matrix";
-          clock = "%c";
+      displayManager = {
+        noctalia-greeter = {
+          enable = true;
+          passwordlessSyncUsers = [ "harsh" ];
+
+          cursorTheme = {
+            package = config.stylix.cursor.package;
+            name = config.stylix.cursor.name;
+          };
+
+          settings.keyboard.layout = "us";
         };
       };
 
@@ -39,30 +46,25 @@ in
       enable = true;
       extraPortals = with pkgs; [
         xdg-desktop-portal-gtk
-        xdg-desktop-portal-gnome
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
       config = {
-        common.default = [ "gnome" ];
-        niri = {
+        umbriel = {
           default = [
-            "gnome"
+            "umbriel"
             "gtk"
           ];
-          "org.freedesktop.impl.portal.Access" = "gtk";
-          "org.freedesktop.impl.portal.Notification" = "gtk";
-          "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
-          "org.freedesktop.impl.portal.FileChooser" = "gtk";
-          "org.freedesktop.impl.portal.ScreenCast" = "gnome";
-          "org.freedesktop.portal.ScreenCast" = "gnome";
-          "org.freedesktop.impl.portal.Camera" = "gnome";
+          "org.freedesktop.impl.portal.FileChooser" = [
+            "luciole"
+            "gtk"
+          ];
+          "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
         };
       };
     };
 
     environment.sessionVariables = {
       NIXOS_OZONE_WL = "1";
-      XDG_CURRENT_DESKTOP = "niri";
-      XDG_SESSION_TYPE = "wayland";
       _JAVA_AWT_WM_NONREPARENTING = "1";
     };
   };
