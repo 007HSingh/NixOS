@@ -23,7 +23,7 @@ in
     };
 
     home.packages = with pkgs; [
-      poppler
+      poppler-utils
       resvg
 
       (discord.override {

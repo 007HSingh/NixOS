@@ -26,6 +26,14 @@
       url = "github:noctalia-dev/noctalia-shell";
     };
 
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+    };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+    };
+
     spicetify = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";

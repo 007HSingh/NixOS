@@ -12,9 +12,9 @@ let
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
   configs = {
-    niri = "niri";
     wallpapers = "wallpapers";
     nvim = "neovim";
+    umbriel = "umbriel";
   };
 in
 {

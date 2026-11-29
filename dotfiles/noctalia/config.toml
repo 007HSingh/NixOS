@@ -4,10 +4,17 @@ enabled = ["noctalia/bongocat", "thepunkoff/pomodoro"]
 [shell]
 font_family = "Inter SemiBold"
 
+[shell.greeter_sync]
+auto_sync = true
+
 [theme]
 mode = "dark"
 source = "builtin"
 builtin = "Catppuccin"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["luciole", "umbriel"]
 
 [bar]
 order = ["main"]
@@ -23,7 +30,14 @@ widget_spacing = 10
 scale = 0.80
 shadow = true
 reserve_space = true
-start = ["control-center", "wallpaper", "clipboard", "network", "bluetooth", "bongocat"]
+start = [
+  "control-center",
+  "wallpaper",
+  "clipboard",
+  "network",
+  "bluetooth",
+  "bongocat",
+]
 center = ["audio_visualizer", "workspaces", "clock", "media"]
 end = ["weather", "temp", "cpu", "ram", "date", "pomodoro", "battery"]
 

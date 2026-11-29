@@ -1,7 +1,7 @@
 {
   lib,
   config,
-  pkgs,
+  inputs,
   flakePath,
   ...
 }:
@@ -10,13 +10,13 @@ let
   cfg = config.modules.system.programs;
 in
 {
-  options.modules.system.programs.enable = lib.mkEnableOption "system programs (niri, thunar, zsh)";
+  imports = [ inputs.luciole.nixosModules.default ];
+
+  options.modules.system.programs.enable = lib.mkEnableOption "system programs (luciole, zsh)";
 
   config = lib.mkIf cfg.enable {
     programs = {
-      niri = {
-        enable = true;
-      };
+      umbriel.enable = true;
 
       nh = {
         enable = true;
@@ -38,17 +38,9 @@ in
         };
       };
 
-      thunar = {
-        enable = true;
-        plugins = with pkgs; [
-          thunar-archive-plugin
-          thunar-volman
-          thunar-media-tags-plugin
-        ];
-      };
+      luciole.enable = true;
 
       dconf.enable = true;
-      xfconf.enable = true;
     };
   };
 }
