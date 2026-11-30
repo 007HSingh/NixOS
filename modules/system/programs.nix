@@ -12,7 +12,7 @@ in
 {
   imports = [ inputs.luciole.nixosModules.default ];
 
-  options.modules.system.programs.enable = lib.mkEnableOption "system programs (luciole, zsh)";
+  options.modules.system.programs.enable = lib.mkEnableOption "system programs (umbriel, luciole, zsh)";
 
   config = lib.mkIf cfg.enable {
     programs = {
@@ -34,7 +34,7 @@ in
       zsh = {
         enable = true;
         shellAliases = {
-          generations = "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system";
+          generations = "doas nix-env --list-generations --profile /nix/var/nix/profiles/system";
         };
       };
 

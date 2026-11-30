@@ -16,7 +16,6 @@ in
     i18n.defaultLocale = "en_US.UTF-8";
 
     services = {
-      blueman.enable = true;
       power-profiles-daemon.enable = true;
       upower.enable = true;
       fstrim.enable = true;

@@ -99,7 +99,6 @@ in
         "image/vnd.djvu+multipage" = "org.pwmt.zathura.desktop";
         "application/x-cbz" = "org.pwmt.zathura.desktop";
         "application/x-cbr" = "org.pwmt.zathura.desktop";
-        "inode/directory" = "dev.noctalia.luciole.desktop";
       };
     };
   };

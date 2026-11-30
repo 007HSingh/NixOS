@@ -28,6 +28,11 @@ in
         createDirectories = true;
         setSessionVariables = true;
       };
+
+      mimeApps = {
+        enable = true;
+        defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
+      };
     };
 
     xdg.configFile = builtins.mapAttrs (_name: subpath: {

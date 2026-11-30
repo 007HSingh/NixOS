@@ -22,7 +22,7 @@ A modular NixOS configuration built with **flake-parts**, featuring the **Umbrie
 - **File Manager:** [Luciole](https://docs.noctalia.dev/luciole/) — Noctalia's file manager (`inputs.luciole`, `programs.luciole.enable`), wired as the XDG `FileChooser` portal (`modules/system/desktop.nix`) and default directory handler (`modules/home/zathura.nix`).
 - **Login Manager:** [Noctalia Greeter](https://docs.noctalia.dev/greeter/) — `greetd`-based login screen (`modules/system/desktop.nix`) with Stylix cursor theming and passwordless wallpaper/palette sync for `harsh`.
 - **Launcher & Clipboard:** [wofi](https://sr.ht/~scoopta/wofi/) (`modules/home/wofi.nix`) styled with Catppuccin glassmorphism CSS (`Mod+D`), paired with `cliphist` + `wl-clipboard` systemd user services (`modules/home/clipboard.nix`) for text and image history (`Mod+Ctrl+V`).
-- **Keyring & Security:** [oo7](https://github.com/linux-credentials/oo7) — Rust Secret Service implementation (`services.oo7.enable`, `org.freedesktop.impl.portal.Secret`, and `greetd` PAM unlock), alongside AppArmor, Polkit (`polkit-gnome`), `sudo`, and `doas`.
+- **Keyring & Security:** [oo7](https://github.com/linux-credentials/oo7) — Rust Secret Service implementation (`services.oo7.enable`, `org.freedesktop.impl.portal.Secret`, and `greetd` PAM unlock), alongside AppArmor, Polkit (`polkit-gnome`), and `doas` (sudo is disabled).
 
 ### 🎨 Theming & Aesthetics
 
@@ -72,7 +72,7 @@ nixos-config/
 │   │   ├── nvidia.nix         # Open NVIDIA drivers, modesetting & on-the-go PRIME offload specialisation
 │   │   ├── packages.nix       # System-wide packages (IDEs, dev tools, screenshot/Wayland utils, ddcutil)
 │   │   ├── programs.nix       # Umbriel, Luciole, nh, nix-ld, gpu-screen-recorder, zsh & dconf
-│   │   ├── security.nix       # Polkit + polkit-gnome, rtkit, AppArmor, PAM (oo7 + limits), sudo & doas
+│   │   ├── security.nix       # Polkit + polkit-gnome, rtkit, AppArmor, PAM (oo7 + limits), doas
 │   │   ├── services.nix       # Timezone/locale, oo7 keyring, blueman, power-profiles, gvfs, oomd & Podman
 │   │   ├── stylix.nix         # Catppuccin Mocha (Stylix + catppuccin GRUB/Plymouth, icons, cursor, opacity)
 │   │   └── users.nix          # User account definitions (harsh)
@@ -118,15 +118,15 @@ Note: Ensure your `age` private key is placed at `~/.config/sops/age/keys.txt` (
 To apply the configuration to the **predator** host:
 
 ```bash
-sudo nixos-rebuild switch --flake .#predator
+doas nixos-rebuild switch --flake .#predator
 ```
 
-Changes to the display manager (`greetd` / Noctalia Greeter) or keyring (`oo7`) should be applied at boot instead (`sudo nixos-rebuild boot --flake .#predator`, then reboot).
+Changes to the display manager (`greetd` / Noctalia Greeter) or keyring (`oo7`) should be applied at boot instead (`doas nixos-rebuild boot --flake .#predator`, then reboot).
 
 To use the battery-saving NVIDIA PRIME Offload profile, select the `on-the-go` specialisation in GRUB or switch into it directly:
 
 ```bash
-sudo nixos-rebuild switch --flake .#predator --specialisation on-the-go
+doas nixos-rebuild switch --flake .#predator --specialisation on-the-go
 ```
 
 ### 3. First Login
@@ -139,7 +139,7 @@ sudo nixos-rebuild switch --flake .#predator --specialisation on-the-go
 The shell and system configuration include aliases for common maintenance tasks:
 
 - `update` — Runs `nh os switch` using `NH_FLAKE` (`~/nixos-config`) to rebuild and switch both NixOS and Home Manager.
-- `generations` — Runs `sudo nix-env --list-generations --profile /nix/var/nix/profiles/system`.
+- `generations` — Runs `doas nix-env --list-generations --profile /nix/var/nix/profiles/system`.
 - `nom-build`, `nom-shell`, `nom-develop`, `nom-run` — `nix-output-monitor` (`nom`) wrappers.
 
 `nh` automatic garbage collection is enabled (`--keep-since 4d --keep 1`) in `modules/system/programs.nix`.
