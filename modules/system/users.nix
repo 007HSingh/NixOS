@@ -19,7 +19,6 @@ in
       extraGroups = [
         "networkmanager"
         "wheel"
-        "libvirtd"
         "input"
         "video"
         "audio"

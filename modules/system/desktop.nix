@@ -11,7 +11,7 @@ let
 in
 {
   options.modules.system.desktop.enable =
-    lib.mkEnableOption "desktop environment (ly, niri, pipewire, portals)";
+    lib.mkEnableOption "desktop environment (greeter, pipewire, portals)";
 
   config = lib.mkIf cfg.enable {
     services = {

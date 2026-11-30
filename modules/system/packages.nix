@@ -22,25 +22,17 @@ in
       ddcutil
       ddcutil-service
 
-      wayclip
       brightnessctl
       cliphist
-      wlsunset
       grim
       slurp
-      swappy
       satty
 
-      cachix
-      devenv
       podman-compose
 
       jetbrains.idea
       android-studio
       postman
-      chafa
-      ffmpegthumbnailer
-      mediainfo
     ];
   };
 }

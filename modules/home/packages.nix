@@ -13,8 +13,6 @@ in
   options.modules.home.packages.enable = lib.mkEnableOption "user packages";
 
   config = lib.mkIf cfg.enable {
-    services.wluma.enable = true;
-
     programs.nix-index-database.comma.enable = true;
 
     programs.java = {
@@ -24,7 +22,6 @@ in
 
     home.packages = with pkgs; [
       poppler-utils
-      resvg
 
       (discord.override {
         withVencord = true;
@@ -35,23 +32,14 @@ in
       p7zip
       jq
       yq
-      hyperfine
-      tokei
-      gnumake
       nix-output-monitor
       nix-tree
       typioca
       evtest
       ffmpeg
 
-      gcc
-      pkg-config
-      pcre2
-
       wl-clipboard
       playerctl
-
-      git-absorb
     ];
 
     home = {

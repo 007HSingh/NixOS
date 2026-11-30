@@ -16,7 +16,6 @@ in
     security = {
       rtkit.enable = true;
       polkit.enable = true;
-      sudo.wheelNeedsPassword = true;
       apparmor = {
         enable = true;
         killUnconfinedConfinables = true;
@@ -60,18 +59,19 @@ in
       };
     };
 
-    systemd.user.services.polkit-gnome-authentication-agent-1 = {
-      description = "polkit-gnome-authentication-agent-1";
+    systemd.user.services.polkit-agent = {
+      description = "Soteria polkit authentication agent";
       wantedBy = [ "graphical-session.target" ];
       wants = [ "graphical-session.target" ];
       after = [ "graphical-session.target" ];
       serviceConfig = {
         Type = "simple";
-        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+        ExecStart = "${pkgs.soteria}/bin/soteria";
         Restart = "on-failure";
         RestartSec = 1;
         TimeoutStopSec = 10;
       };
     };
+
   };
 }

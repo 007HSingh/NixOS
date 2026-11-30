@@ -40,6 +40,8 @@ in
           zstyle ':completion:*' menu select
           zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
+          setopt TRANSIENT_RPROMPT
+
           # Route Docker-compatible clients to Podman's per-user API socket.
           export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
         '';
@@ -329,7 +331,10 @@ in
             columns = [
               "exit"
               "duration"
-              { type = "directory"; width = 25; }
+              {
+                type = "directory";
+                width = 25;
+              }
               "command"
             ];
             syntax_highlight = true;
