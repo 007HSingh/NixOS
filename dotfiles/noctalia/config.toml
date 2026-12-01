@@ -3,9 +3,13 @@ enabled = ["noctalia/bongocat", "thepunkoff/pomodoro"]
 
 [shell]
 font_family = "Inter SemiBold"
+corner_radius_scale = 1.4
 
 [shell.greeter_sync]
 auto_sync = true
+
+[shell.panel]
+transparency_mode = "glass"
 
 [theme]
 mode = "dark"
@@ -23,7 +27,7 @@ order = ["main"]
 position = "top"
 thickness = 25
 background_opacity = 0.60
-margin_edge = 0
+margin_edge = 8
 margin_ends = 120
 padding = 12
 widget_spacing = 10
@@ -68,6 +72,13 @@ address = "Kolkata, India"
 
 [dock]
 enabled = false
+
+[osd]
+background_opacity = 0.9
+
+[lockscreen]
+blur_intensity = 0.7
+tint_color = "surface"
 
 [notification]
 layer = "overlay"
