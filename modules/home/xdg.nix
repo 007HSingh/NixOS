@@ -15,6 +15,7 @@ let
     wallpapers = "wallpapers";
     nvim = "neovim";
     umbriel = "umbriel";
+    luciole = "luciole";
   };
 in
 {

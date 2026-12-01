@@ -48,7 +48,7 @@ center_underfull_strip = true
 
 [appearance]
 prefer_no_csd = true
-border_width = 0
+border_width = 2
 outer_border_width = 0
 corner_radius = 20
 
