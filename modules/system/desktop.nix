@@ -3,6 +3,7 @@
   config,
   pkgs,
   inputs,
+  users,
   ...
 }:
 
@@ -18,7 +19,7 @@ in
       displayManager = {
         noctalia-greeter = {
           enable = true;
-          passwordlessSyncUsers = [ "harsh" ];
+          passwordlessSyncUsers = users;
 
           cursorTheme = {
             package = config.stylix.cursor.package;

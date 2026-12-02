@@ -1,15 +1,4 @@
 { inputs }:
-
-let
-  inherit (inputs)
-    nixpkgs
-    home-manager
-    catppuccin
-    spicetify
-    nix-index-database
-    sops-nix
-    ;
-in
 {
   mkHost =
     {
@@ -24,7 +13,7 @@ in
         inherit inputs users flakePath;
       };
     in
-    nixpkgs.lib.nixosSystem {
+    inputs.nixpkgs.lib.nixosSystem {
       inherit system specialArgs;
       modules = [
         ../hosts/${hostname}
@@ -35,9 +24,9 @@ in
 
         inputs.catppuccin.nixosModules.catppuccin
 
-        sops-nix.nixosModules.sops
+        inputs.sops-nix.nixosModules.sops
 
-        home-manager.nixosModules.home-manager
+        inputs.home-manager.nixosModules.home-manager
         {
           home-manager = {
             useGlobalPkgs = true;
@@ -54,9 +43,9 @@ in
 
                     ../users/${username}.nix
 
-                    spicetify.homeManagerModules.default
-                    catppuccin.homeModules.catppuccin
-                    nix-index-database.homeModules.nix-index
+                    inputs.spicetify.homeManagerModules.default
+                    inputs.catppuccin.homeModules.catppuccin
+                    inputs.nix-index-database.homeModules.nix-index
                     inputs.sops-nix.homeManagerModules.sops
                   ];
                 };

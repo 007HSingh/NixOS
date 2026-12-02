@@ -51,7 +51,6 @@ in
         selection-clipboard = "clipboard";
 
         database = "sqlite";
-
       };
 
       mappings = {

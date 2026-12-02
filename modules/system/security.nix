@@ -72,6 +72,5 @@ in
         TimeoutStopSec = 10;
       };
     };
-
   };
 }

@@ -26,7 +26,7 @@ in
 
         diff.colorMoved = "default";
 
-        aliases = {
+        alias = {
           st = "status";
           co = "checkout";
           br = "branch";
