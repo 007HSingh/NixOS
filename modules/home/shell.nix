@@ -217,7 +217,6 @@ in
             style = "dimmed text";
             time_format = "%H:%M";
           };
-
         };
       };
 
@@ -270,12 +269,7 @@ in
             bar_spacing = 1;
           };
           smoothing.monstercat = 1;
-
         };
-      };
-
-      fastfetch = {
-        enable = true;
       };
 
       pay-respects = {
@@ -373,7 +367,7 @@ in
       kitty = {
         enable = true;
         font = {
-          name = "JetBrainsMono Nerd Font";
+          name = "Maple Mono NF";
           size = 12;
         };
         settings = {

@@ -58,4 +58,4 @@ opt.cursorlineopt = "number"
 opt.numberwidth = 2
 opt.shortmess:append("sI")
 
-vim.o.guifont = "JetBrainsMono NF:h13"
+vim.o.guifont = "Maple Mono NF:h13"

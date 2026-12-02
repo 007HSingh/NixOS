@@ -75,11 +75,13 @@
       ];
 
       perSystem =
-        { system, ... }:
+        { pkgs, system, ... }:
         {
           _module.args.pkgs = import nixpkgs {
             inherit system;
           };
+
+          formatter = pkgs.nixfmt;
         };
     };
 }
