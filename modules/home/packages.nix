@@ -23,9 +23,7 @@ in
     home.packages = with pkgs; [
       poppler-utils
 
-      (discord.override {
-        withVencord = true;
-      })
+      vesktop
 
       unzip
       zip

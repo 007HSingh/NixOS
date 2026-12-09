@@ -111,7 +111,7 @@ blur = true
 blur_optimized = false
 
 [[window_rule]]
-match.app_id = '^discord$'
+match.app_id = '^vesktop$'
 border_width = 0
 default_maximize = true
 opacity = 0.8

@@ -49,14 +49,6 @@ in
           }
         ];
       };
-
-      doas = {
-        enable = true;
-        extraRules = map (u: {
-          users = [ u ];
-          keepEnv = true;
-        }) users;
-      };
     };
 
     systemd.user.services.polkit-agent = {
