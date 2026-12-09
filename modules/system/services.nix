@@ -29,12 +29,15 @@ in
 
     systemd.oomd.enable = true;
 
-    virtualisation.podman = {
-      enable = true;
-      # Provide Docker-compatible CLI commands backed by Podman.
-      dockerCompat = true;
-      defaultNetwork.settings = {
-        dns_enabled = true;
+    virtualisation = {
+      containers.registries.settings.registries.search.registries = [ "docker.io" ];
+      podman = {
+        enable = true;
+        # Provide Docker-compatible CLI commands backed by Podman.
+        dockerCompat = true;
+        defaultNetwork.settings = {
+          dns_enabled = true;
+        };
       };
     };
   };
