@@ -11,6 +11,9 @@ auto_sync = true
 [shell.panel]
 transparency_mode = "glass"
 
+[shell.screenshot]
+directory = "~/Pictures/Screenshots"
+
 [theme]
 mode = "dark"
 source = "builtin"

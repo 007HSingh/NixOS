@@ -47,7 +47,11 @@ let
 
   treesitterFull = pkgs.symlinkJoin {
     name = "nvim-treesitter-full";
-    paths = [ treesitterWithGrammars ] ++ treesitterWithGrammars.passthru.dependencies;
+    paths = lib.unique (
+      [ treesitterWithGrammars ]
+      ++ treesitterWithGrammars.passthru.dependencies
+      ++ lib.concatMap (d: d.passthru.dependencies or [ ]) treesitterWithGrammars.passthru.dependencies
+    );
   };
 
   pluginList = [
