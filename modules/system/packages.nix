@@ -23,7 +23,6 @@ in
       ddcutil-service
 
       brightnessctl
-      cliphist
       grim
       slurp
       satty

@@ -13,17 +13,29 @@ in
   options.modules.home.packages.enable = lib.mkEnableOption "user packages";
 
   config = lib.mkIf cfg.enable {
-    programs.nix-index-database.comma.enable = true;
-
-    programs.java = {
-      enable = true;
-      package = pkgs.jdk21;
+    programs = {
+      nix-index-database.comma.enable = true;
+      java = {
+        enable = true;
+        package = pkgs.jdk21;
+      };
+      devenv = {
+        enable = true;
+        enableZshIntegration = true;
+      };
+      obsidian = {
+        enable = true;
+        cli.enable = true;
+        vaults.Notes.target = "Notes";
+      };
     };
 
     home.packages = with pkgs; [
       poppler-utils
 
-      vesktop
+      (discord.override {
+        withVencord = true;
+      })
 
       unzip
       zip
