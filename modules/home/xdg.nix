@@ -12,7 +12,6 @@ let
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
 
   configs = {
-    wallpapers = "wallpapers";
     nvim = "neovim";
     umbriel = "umbriel";
     luciole = "luciole";

@@ -11,7 +11,7 @@
 [![Theme](https://img.shields.io/badge/Theme-Catppuccin_Mocha-f5c2e7?style=for-the-badge)](https://github.com/catppuccin/catppuccin)
 [![License](https://img.shields.io/badge/License-GPL--3.0-f9e2af?style=for-the-badge)](LICENSE)
 
-<img src="dotfiles/wallpapers/wallpaper-11.png" width="90%" alt="Default wallpaper">
+<img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-11.png" width="90%" alt="Default wallpaper">
 
 </div>
 
@@ -79,10 +79,10 @@
 
 | | |
 | :---: | :---: |
-| <img src="dotfiles/wallpapers/wallpaper-16.png" width="420" alt="Vending machine at dusk"> | <img src="dotfiles/wallpapers/wallpaper-20.png" width="420" alt="Whales in a pink sky"> |
-| <img src="dotfiles/wallpapers/wallpaper-22.png" width="420" alt="Astronaut under a moon"> | <img src="dotfiles/wallpapers/wallpaper-24.png" width="420" alt="Blossom gate by the sea"> |
+| <img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-16.png" width="420" alt="Vending machine at dusk"> | <img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-20.png" width="420" alt="Whales in a pink sky"> |
+| <img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-22.png" width="420" alt="Astronaut under a moon"> | <img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-24.png" width="420" alt="Blossom gate by the sea"> |
 
-[Browse all wallpapers →](dotfiles/wallpapers)
+[Browse all wallpapers →](https://github.com/007HSingh/wallpapers)
 
 </details>
 
