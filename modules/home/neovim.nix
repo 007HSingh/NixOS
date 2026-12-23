@@ -194,6 +194,7 @@ in
         taplo
         typescript-language-server
         lemminx
+        (pkgs.callPackage ../../pkgs/kotlin-lsp.nix { })
 
         nixfmt
         stylua

@@ -142,6 +142,9 @@ return {
 					},
 				}
 			end)(),
+			kotlin_lsp = {
+				cmd = { "kotlin-lsp", "--stdio" },
+			},
 			taplo = {},
 			lemminx = {},
 			bashls = {},

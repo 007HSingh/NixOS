@@ -276,6 +276,10 @@ in
       pay-respects = {
         enable = true;
         enableZshIntegration = true;
+        options = [
+          "--alias"
+          "--nocnf"
+        ];
       };
 
       atuin = {

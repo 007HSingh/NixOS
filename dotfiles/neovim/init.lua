@@ -2,6 +2,10 @@ require("options")
 require("keymaps")
 require("autocmds")
 
+if vim.nonnil then
+	vim.F.if_nil = vim.nonnil
+end
+
 -- Plugins are provided by Nix via a linkFarm at $NVIM_NIX_PLUGINS.
 -- lazy.nvim's dev mode maps plugin names to that directory.
 local nixPlugins = vim.env.NVIM_NIX_PLUGINS
