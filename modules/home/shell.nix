@@ -49,6 +49,7 @@ in
         shellAliases = {
           update = "nh os switch";
           home-update = "nh home switch";
+          clean = "nh clean all --keep 1 --no-gcroots";
           zathura = "zathura --fork";
 
           nom-build = "nom build";
