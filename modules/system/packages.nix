@@ -29,7 +29,7 @@ in
 
       podman-compose
 
-      jetbrains.idea
+      intellij-idea
       android-studio
       postman
     ];
