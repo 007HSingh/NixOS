@@ -1,22 +1,20 @@
 { inputs, ... }:
 
 {
+  imports = [ inputs.git-hooks.flakeModule ];
+
   perSystem =
-    { pkgs, ... }:
-    let
-      lint =
-        name: tool: command:
-        pkgs.runCommand name { nativeBuildInputs = [ tool ]; } ''
-          cd ${inputs.self}
-          ${command}
-          touch $out
-        '';
-    in
+    { config, pkgs, ... }:
     {
-      checks = {
-        formatting = lint "formatting" pkgs.nixfmt "find . -name '*.nix' -exec nixfmt --check {} +";
-        statix = lint "statix" pkgs.statix "statix check .";
-        deadnix = lint "deadnix" pkgs.deadnix "deadnix --fail .";
+      pre-commit.settings.hooks = {
+        nixfmt.enable = true;
+        statix.enable = true;
+        deadnix.enable = true;
+      };
+
+      devShells.default = pkgs.mkShell {
+        shellHook = config.pre-commit.installationScript;
+        packages = config.pre-commit.settings.enabledPackages;
       };
     };
 }

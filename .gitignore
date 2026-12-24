@@ -7,6 +7,7 @@ result-*
 .direnv
 .devenv
 .envrc
+.pre-commit-config.yaml
 
 # Editors
 .idea/

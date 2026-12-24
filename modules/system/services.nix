@@ -29,6 +29,8 @@ in
 
     systemd.oomd.enable = true;
 
+    services.fwupd.enable = true;
+
     # Route Docker-compatible clients to Podman's per-user API socket.
     environment.sessionVariables.DOCKER_HOST = "unix://\${XDG_RUNTIME_DIR}/podman/podman.sock";
 
