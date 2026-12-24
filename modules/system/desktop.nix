@@ -22,8 +22,7 @@ in
           passwordlessSyncUsers = users;
 
           cursorTheme = {
-            package = config.stylix.cursor.package;
-            name = config.stylix.cursor.name;
+            inherit (config.stylix.cursor) package name;
           };
 
           settings.keyboard.layout = "us";

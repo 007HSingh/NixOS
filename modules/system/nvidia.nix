@@ -7,12 +7,14 @@ in
   options.modules.system.nvidia.enable = lib.mkEnableOption "NVIDIA GPU with prime sync";
 
   config = lib.mkIf cfg.enable {
-    services.xserver = {
-      enable = true;
-      videoDrivers = [
-        "nvidia"
-      ];
-    };
+    services.xserver.videoDrivers = [ "nvidia" ];
+
+    # Load at boot; NixOS only does this itself when the X server is enabled.
+    boot.kernelModules = [
+      "nvidia"
+      "nvidia_modeset"
+      "nvidia_drm"
+    ];
 
     hardware.nvidia = {
       modesetting.enable = true;

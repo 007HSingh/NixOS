@@ -24,8 +24,6 @@
 
         inputs.catppuccin.nixosModules.catppuccin
 
-        inputs.sops-nix.nixosModules.sops
-
         inputs.home-manager.nixosModules.home-manager
         {
           home-manager = {
@@ -46,7 +44,6 @@
                     inputs.spicetify.homeManagerModules.default
                     inputs.catppuccin.homeModules.catppuccin
                     inputs.nix-index-database.homeModules.nix-index
-                    inputs.sops-nix.homeManagerModules.sops
                   ];
                 };
               }) users

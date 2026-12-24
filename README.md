@@ -22,7 +22,6 @@
 - 🎨 **One palette:** Catppuccin Mocha from GRUB to Spotify
 - ⚡ **Live dotfiles:** Neovim, Umbriel and Noctalia configs are symlinked, so edits need no rebuild
 - 🔋 **Hybrid GPU:** NVIDIA PRIME Sync by default, Offload when on the go
-- 🔐 **Encrypted secrets:** `sops-nix` with `age`
 
 ## 🖥️ Desktop
 
@@ -37,7 +36,7 @@
 | Keyring and auth | [oo7](https://github.com/linux-credentials/oo7) Secret Service, Soteria Polkit agent |
 | Audio | PipeWire + WirePlumber |
 
-- **Glass bar** with workspaces, media, audio visualizer, weather, system stats, `bongocat` and `pomodoro`
+- **Glass bar** with workspaces, media, audio visualizer, weather, system stats and `pomodoro`
 - **Night light**, animated wallpaper transitions and a blurred lock screen
 - **External monitor brightness** through `ddcutil`
 - **Screenshots** by region or full screen, with `satty` annotation, plus `gpu-screen-recorder`

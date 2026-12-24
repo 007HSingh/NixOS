@@ -2,15 +2,14 @@
   lib,
   config,
   flakePath,
+  inputs,
   ...
 }:
 
 let
   cfg = config.modules.home.xdg;
   dotfiles = "${flakePath}/dotfiles";
-  # Out-of-store links let edits to the source files take effect without rebuilding.
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
-
   configs = {
     nvim = "neovim";
     umbriel = "umbriel";
@@ -35,9 +34,13 @@ in
       };
     };
 
-    xdg.configFile = builtins.mapAttrs (_name: subpath: {
-      source = create_symlink "${dotfiles}/${subpath}";
-      recursive = true;
-    }) configs;
+    xdg.configFile =
+      builtins.mapAttrs (_name: subpath: {
+        source = create_symlink "${dotfiles}/${subpath}";
+        recursive = true;
+      }) configs
+      // {
+        wallpapers.source = inputs.wallpapers;
+      };
   };
 }

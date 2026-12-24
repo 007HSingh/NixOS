@@ -22,10 +22,6 @@ in
         ];
         max-jobs = "auto";
         cores = 0;
-        trusted-users = [
-          "root"
-          "@wheel"
-        ];
         substituters = [
           "https://cache.nixos.org"
           "https://nix-community.cachix.org"

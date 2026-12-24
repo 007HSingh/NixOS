@@ -1,8 +1,6 @@
 {
   lib,
   config,
-  pkgs,
-  users,
   ...
 }:
 
@@ -10,16 +8,14 @@ let
   cfg = config.modules.system.security;
 in
 {
-  options.modules.system.security.enable = lib.mkEnableOption "security (polkit, doas, apparmor)";
+  options.modules.system.security.enable = lib.mkEnableOption "security (polkit, apparmor)";
 
   config = lib.mkIf cfg.enable {
     security = {
       rtkit.enable = true;
+      soteria.enable = true;
       polkit.enable = true;
-      apparmor = {
-        enable = true;
-        killUnconfinedConfinables = true;
-      };
+      apparmor.enable = true;
       pam = {
         services.greetd.oo7.enable = true;
         loginLimits = [
@@ -48,20 +44,6 @@ in
             value = "65536";
           }
         ];
-      };
-    };
-
-    systemd.user.services.polkit-agent = {
-      description = "Soteria polkit authentication agent";
-      wantedBy = [ "graphical-session.target" ];
-      wants = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.soteria}/bin/soteria";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 10;
       };
     };
   };

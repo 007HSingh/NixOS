@@ -46,12 +46,4 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-
-  # PCI addresses identify the integrated Intel and discrete NVIDIA GPUs for PRIME.
-  hardware.nvidia.prime = {
-    sync.enable = true;
-
-    intelBusId = "PCI:0@0:2:0";
-    nvidiaBusId = "PCI:1@0:0:0";
-  };
 }

@@ -22,3 +22,6 @@ Thumbs.db
 
 # Misc
 repl-history
+
+# Luciole
+dotfiles/luciole/settings.toml

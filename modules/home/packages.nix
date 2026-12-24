@@ -2,7 +2,6 @@
   lib,
   config,
   pkgs,
-  flakePath,
   ...
 }:
 
@@ -58,7 +57,6 @@ in
       sessionVariables = {
         BROWSER = "firefox";
         TERMINAL = "kitty";
-        NH_FLAKE = flakePath;
         ELECTRON_OZONE_PLATFORM_HINT = "auto";
       };
     };

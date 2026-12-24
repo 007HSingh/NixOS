@@ -41,14 +41,10 @@ in
           zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
           setopt TRANSIENT_RPROMPT
-
-          # Route Docker-compatible clients to Podman's per-user API socket.
-          export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock"
         '';
 
         shellAliases = {
           update = "nh os switch";
-          home-update = "nh home switch";
           clean = "nh clean all --keep 1 --no-gcroots";
           zathura = "zathura --fork";
 

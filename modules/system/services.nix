@@ -29,6 +29,9 @@ in
 
     systemd.oomd.enable = true;
 
+    # Route Docker-compatible clients to Podman's per-user API socket.
+    environment.sessionVariables.DOCKER_HOST = "unix://\${XDG_RUNTIME_DIR}/podman/podman.sock";
+
     virtualisation.podman = {
       enable = true;
       # Provide Docker-compatible CLI commands backed by Podman.
