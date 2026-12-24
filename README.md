@@ -11,7 +11,7 @@
 [![Theme](https://img.shields.io/badge/Theme-Catppuccin_Mocha-f5c2e7?style=for-the-badge)](https://github.com/catppuccin/catppuccin)
 [![License](https://img.shields.io/badge/License-GPL--3.0-f9e2af?style=for-the-badge)](LICENSE)
 
-<img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-11.png" width="90%" alt="Default wallpaper">
+<img src="https://raw.githubusercontent.com/007HSingh/wallpapers/main/wallpaper-29.png" width="90%" alt="Default wallpaper">
 
 </div>
 
@@ -36,7 +36,7 @@
 | Keyring and auth | [oo7](https://github.com/linux-credentials/oo7) Secret Service, Soteria Polkit agent |
 | Audio | PipeWire + WirePlumber |
 
-- **Glass bar** with workspaces, media, audio visualizer, weather, system stats and `pomodoro`
+- **Glass bar** with workspaces, media, audio visualizer, weather, system stats
 - **Night light**, animated wallpaper transitions and a blurred lock screen
 - **External monitor brightness** through `ddcutil`
 - **Screenshots** by region or full screen, with `satty` annotation, plus `gpu-screen-recorder`
