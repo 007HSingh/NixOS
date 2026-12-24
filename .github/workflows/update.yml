@@ -12,12 +12,25 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
+      # The system closure is large, so remove tools the runner ships with.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache
+          sudo docker image prune --all --force
+          df -h /
       - uses: cachix/install-nix-action@v32
+        with:
+          # Same caches as modules/system/nix.nix.
+          extra_nix_config: |
+            extra-substituters = https://nix-community.cachix.org https://noctalia.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
       - run: nix flake update
       - run: nix flake check --print-build-logs
       - name: Open or refresh the pull request
+        id: pr
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -32,3 +45,36 @@ jobs:
               --title "chore: update flake.lock" \
               --body "Weekly update. \`nix flake check\` passed before this was opened."
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Build the system
+        id: build
+        if: steps.pr.outputs.changed == 'true'
+        continue-on-error: true
+        shell: bash # enables pipefail, so a failed build isn't hidden by tee
+        run: |
+          nix build .#nixosConfigurations.predator.config.system.build.toplevel \
+            --no-link --print-build-logs 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Report the result on the pull request
+        if: steps.pr.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.build.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            if [ "$RESULT" = success ]; then
+              echo "✅ **System build passed** for $(git rev-parse --short HEAD)."
+            else
+              echo "❌ **System build failed** for $(git rev-parse --short HEAD). Last lines of the log:"
+              echo
+              echo "~~~text"
+              tail -n 40 "$RUNNER_TEMP/build.log"
+              echo "~~~"
+            fi
+            echo
+            echo "[Full log]($RUN_URL)"
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment update-flake-lock --body-file "$RUNNER_TEMP/comment.md"
+      - name: Fail the run if the build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
