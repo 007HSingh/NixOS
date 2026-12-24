@@ -1,6 +1,3 @@
-[plugins]
-enabled = ["thepunkoff/pomodoro"]
-
 [shell]
 font_family = "Inter SemiBold"
 corner_radius_scale = 1.4
@@ -43,9 +40,10 @@ start = [
   "clipboard",
   "network",
   "bluetooth",
+  "media",
 ]
-center = ["audio_visualizer", "workspaces", "clock", "media"]
-end = ["weather", "temp", "cpu", "ram", "date", "pomodoro", "battery"]
+center = ["workspaces", "clock", "audio_visualizer"]
+end = ["weather", "temp", "cpu", "ram", "date", "battery"]
 
 [wallpaper]
 enabled = true
@@ -116,6 +114,3 @@ show_labels = false
 
 [widget.weather]
 show_condition = false
-
-[widget.pomodoro]
-type = "thepunkoff/pomodoro:widget"
