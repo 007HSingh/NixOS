@@ -134,14 +134,15 @@ map("n", "<leader>tf", function()
 	vim.notify("Format on save: " .. (vim.g.disable_format_on_save and "off" or "on"))
 end, { desc = "Toggle format on save" })
 
-local saved_virtual_text
 map("n", "<leader>tl", function()
-	local cfg = vim.diagnostic.config()
-	if cfg.virtual_lines then
-		vim.diagnostic.config({ virtual_lines = false, virtual_text = saved_virtual_text or true })
+	local show_lines = not vim.diagnostic.config().virtual_lines
+	vim.diagnostic.config({ virtual_lines = show_lines })
+	-- Hide the inline messages while the full lines are shown.
+	local tiny = require("tiny-inline-diagnostic")
+	if show_lines then
+		tiny.disable()
 	else
-		saved_virtual_text = cfg.virtual_text
-		vim.diagnostic.config({ virtual_lines = true, virtual_text = false })
+		tiny.enable()
 	end
 end, { desc = "Toggle diagnostic virtual lines" })
 

@@ -6,13 +6,7 @@ return {
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 		vim.diagnostic.config({
-			virtual_text = {
-				spacing = 4,
-				source = "if_many",
-				prefix = function(d)
-					return ({ [1] = " ", [2] = " ", [3] = " ", [4] = "󰌵 " })[d.severity] or "● "
-				end,
-			},
+			virtual_text = false, -- drawn by tiny-inline-diagnostic
 			virtual_lines = false,
 			signs = {
 				text = { [1] = " ", [2] = " ", [3] = " ", [4] = "󰌵 " },

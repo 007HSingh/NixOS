@@ -136,6 +136,9 @@ let
     (p "crates.nvim" vp.crates-nvim)
     (p "nvim-lsp-endhints" lsp-endhints)
 
+    (p "dropbar.nvim" vp.dropbar-nvim)
+    (p "tiny-inline-diagnostic.nvim" vp.tiny-inline-diagnostic-nvim)
+
     (p "nvim-jdtls" vp.nvim-jdtls)
     (p "neotest" vp.neotest)
     (p "neotest-java" vp.neotest-java)
