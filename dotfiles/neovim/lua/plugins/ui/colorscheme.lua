@@ -8,6 +8,29 @@ return {
 			flavour = "mocha",
 			term_colors = true,
 			transparent_background = false,
+			custom_highlights = function(colors)
+				local highlights = {
+					NvimTreeGitNewIcon = { fg = colors.green },
+					NvimTreeGitDirtyIcon = { fg = colors.yellow },
+					NvimTreeGitStagedIcon = { fg = colors.green },
+					NvimTreeGitRenamedIcon = { fg = colors.blue },
+					NvimTreeGitDeletedIcon = { fg = colors.red },
+					NvimTreeGitMergeIcon = { fg = colors.peach },
+				}
+				-- Colour file names by Git status, but leave folder names alone.
+				for kind, color in pairs({
+					New = colors.green,
+					Dirty = colors.yellow,
+					Staged = colors.green,
+					Renamed = colors.blue,
+					Deleted = colors.red,
+					Merge = colors.peach,
+				}) do
+					highlights["NvimTreeGitFile" .. kind .. "HL"] = { fg = color }
+					highlights["NvimTreeGitFolder" .. kind .. "HL"] = { fg = colors.blue }
+				end
+				return highlights
+			end,
 			integrations = {
 				-- UI / framework
 				blink_cmp = true,
