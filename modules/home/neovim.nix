@@ -16,6 +16,17 @@ let
 
   vp = pkgs.vimPlugins;
 
+  lsp-endhints = pkgs.vimUtils.buildVimPlugin {
+    pname = "nvim-lsp-endhints";
+    version = "2026-08-03";
+    src = pkgs.fetchFromGitHub {
+      owner = "chrisgrieser";
+      repo = "nvim-lsp-endhints";
+      rev = "3224a1c1b2fe1b067049764a154d4d727425fa6d";
+      hash = "sha256-OYINp7BgZ108BnGGAiB9teis9TRIw4C+afX9rvByt2Q=";
+    };
+  };
+
   treesitterWithGrammars = vp.nvim-treesitter.withPlugins (
     ps: with ps; [
       bash
@@ -121,6 +132,9 @@ let
     (p "nvim-dap-python" vp.nvim-dap-python)
     (p "nvim-dap-virtual-text" vp.nvim-dap-virtual-text)
     (p "telescope-dap.nvim" vp.telescope-dap-nvim)
+
+    (p "crates.nvim" vp.crates-nvim)
+    (p "nvim-lsp-endhints" lsp-endhints)
 
     (p "nvim-jdtls" vp.nvim-jdtls)
     (p "neotest" vp.neotest)
