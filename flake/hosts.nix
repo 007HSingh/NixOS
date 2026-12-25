@@ -1,5 +1,8 @@
-{ inputs }:
-{
+{ inputs, ... }:
+
+let
+  profiles = import ./profiles.nix;
+
   mkHost =
     {
       hostname,
@@ -52,4 +55,23 @@
         }
       ];
     };
+in
+{
+  flake = {
+    nixosModules = {
+      all = inputs.import-tree ../modules/system;
+      profile-predator = profiles.predator;
+    };
+
+    homeManagerModules = {
+      all = inputs.import-tree ../modules/home;
+      profile-harsh = profiles.harsh;
+    };
+
+    nixosConfigurations.predator = mkHost {
+      hostname = "predator";
+      system = "x86_64-linux";
+      users = [ "harsh" ];
+    };
+  };
 }

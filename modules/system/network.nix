@@ -5,11 +5,10 @@
 }:
 
 let
-  cfg = config.modules.system.networking;
+  cfg = config.modules.system.network;
 in
 {
-  options.modules.system.networking.enable =
-    lib.mkEnableOption "networking (NetworkManager, firewall)";
+  options.modules.system.network.enable = lib.mkEnableOption "networking";
 
   config = lib.mkIf cfg.enable {
     networking = {

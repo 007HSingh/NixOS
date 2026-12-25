@@ -74,9 +74,8 @@
       systems = [ "x86_64-linux" ];
 
       imports = [
-        ./nix/checks.nix
-        ./nix/nixos.nix
-        ./nix/modules.nix
+        ./flake/checks.nix
+        ./flake/hosts.nix
       ];
 
       perSystem =
