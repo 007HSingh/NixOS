@@ -1,0 +1,75 @@
+name: Update kotlin-lsp
+
+on:
+  schedule:
+    - cron: "30 3 * * *" # daily, 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      FILE: pkgs/kotlin-lsp.nix
+      BRANCH: update-kotlin-lsp
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Look for a newer release
+        id: release
+        shell: bash
+        run: |
+          latest=$(git ls-remote --tags --refs https://github.com/Kotlin/kotlin-lsp 'kotlin-lsp/v*' |
+            sed 's|.*/v||' | sort -V | tail -n 1)
+          current=$(sed -n 's/.*version = "\(.*\)";/\1/p' "$FILE")
+          echo "current=$current latest=$latest"
+          [ -n "$latest" ] && [ "$latest" != "$current" ] || exit 0
+          [ "$(printf '%s\n' "$current" "$latest" | sort -V | tail -n 1)" = "$latest" ] || exit 0
+          # Skip if an open PR already has this version.
+          if [ -n "$(gh pr list --head "$BRANCH" --search "$latest in:title" --json number --jq '.[]')" ]; then
+            exit 0
+          fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+
+      - uses: cachix/install-nix-action@v32
+        if: steps.release.outputs.latest
+
+      - name: Update version and hash
+        if: steps.release.outputs.latest
+        shell: bash
+        env:
+          VERSION: ${{ steps.release.outputs.latest }}
+        run: |
+          url="https://download.jetbrains.com/language-server/kotlin-server/$VERSION/kotlin-server-$VERSION.tar.gz"
+          hash=$(nix store prefetch-file --json "$url" | jq -r .hash)
+          sed -i "s|version = \".*\";|version = \"$VERSION\";|; s|hash = \".*\";|hash = \"$hash\";|" "$FILE"
+
+      - name: Build the package
+        if: steps.release.outputs.latest
+        run: |
+          nix build --impure --no-link --print-build-logs --expr \
+            '(builtins.getFlake (toString ./.)).nixosConfigurations.predator.pkgs.callPackage ./pkgs/kotlin-lsp.nix { }'
+
+      - name: Open or refresh the pull request
+        if: steps.release.outputs.latest
+        env:
+          OLD: ${{ steps.release.outputs.current }}
+          NEW: ${{ steps.release.outputs.latest }}
+        run: |
+          title="chore: update kotlin-lsp to $NEW"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -m "$title" "$FILE"
+          git push --force origin "$BRANCH"
+          body="Updates kotlin-lsp from $OLD to $NEW. The package built successfully; try it in the editor before merging."
+          if [ -n "$(gh pr list --head "$BRANCH" --json number --jq '.[]')" ]; then
+            gh pr edit "$BRANCH" --title "$title" --body "$body"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
+          fi
