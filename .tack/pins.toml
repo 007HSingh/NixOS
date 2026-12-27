@@ -1,0 +1,55 @@
+[shorturls]
+gh = "github:{path}"
+nc = "gh:nix-community/{path}"
+noctalia = "gh:noctalia-dev/{path}"
+
+[all_follow]
+nixpkgs = ["nixpkgs-unstable"]
+
+[inputs.nixpkgs]
+url = "gh:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "gh:vic/import-tree"
+
+[inputs.home-manager]
+url = "nc:home-manager"
+
+[inputs.nix-index-database]
+url = "nc:nix-index-database"
+
+[inputs.nur]
+url = "nc:NUR"
+
+[inputs.catppuccin]
+url = "gh:catppuccin/nix"
+
+[inputs.git-hooks]
+url = "gh:cachix/git-hooks.nix"
+
+[inputs.spicetify]
+url = "gh:Gerg-L/spicetify-nix"
+
+[inputs.base16]
+url = "gh:SenchoPens/base16.nix?rev=75ed5e5e3fce37df22e49125181fa37899c3ccd6"
+[inputs.stylix]
+url = "gh:danth/stylix"
+[inputs.stylix.follows]
+base16 = "base16"
+
+[inputs.noctalia]
+url = "noctalia:noctalia-shell"
+exclude_follow = ["nixpkgs"]
+
+[inputs.luciole]
+url = "noctalia:luciole"
+
+[inputs.umbriel]
+url = "noctalia:umbriel"
+
+[inputs.wallpapers]
+url = "gh:007HSingh/wallpapers"
+type = "fetch"

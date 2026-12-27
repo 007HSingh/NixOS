@@ -1,4 +1,4 @@
-name: Update flake inputs
+name: Update tack pins
 
 on:
   schedule:
@@ -27,22 +27,22 @@ jobs:
           extra_nix_config: |
             extra-substituters = https://nix-community.cachix.org https://noctalia.cachix.org
             extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
-      - run: nix flake update
+      - run: nix run nixpkgs#tack -- update
       - run: nix flake check --print-build-logs
       - name: Open or refresh the pull request
         id: pr
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet flake.lock && exit 0
+          git diff --quiet .tack/pins.lock.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C update-flake-lock
-          git commit -m "chore: update flake.lock" flake.lock
+          git commit -m "chore: update tack pins" .tack/pins.lock.json
           git push --force origin update-flake-lock
           if [ -z "$(gh pr list --head update-flake-lock --json number --jq '.[]')" ]; then
             gh pr create --base main --head update-flake-lock \
-              --title "chore: update flake.lock" \
+              --title "chore: update tack pins" \
               --body "Weekly update. \`nix flake check\` passed before this was opened."
           fi
           echo "changed=true" >> "$GITHUB_OUTPUT"

@@ -129,6 +129,8 @@ in
       # programs
       {
         programs = {
+          tack.enable = true;
+
           umbriel.enable = true;
 
           nh = {
