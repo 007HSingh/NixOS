@@ -16,8 +16,6 @@ in
     lib.mkMerge [
       # browser
       {
-        stylix.targets.firefox.enable = false;
-
         catppuccin.firefox = {
           enable = true;
           flavor = "mocha";
@@ -103,8 +101,8 @@ in
           {
             enable = true;
 
-            theme = lib.mkForce spicePkgs.themes.catppuccin;
-            colorScheme = lib.mkForce "mocha";
+            theme = spicePkgs.themes.catppuccin;
+            colorScheme = "mocha";
 
             enabledExtensions = with spicePkgs.extensions; [
               adblock
@@ -145,8 +143,6 @@ in
       }
       # zathura
       {
-        stylix.targets.zathura.enable = false;
-
         catppuccin.zathura = {
           enable = true;
           flavor = "mocha";
@@ -277,8 +273,6 @@ in
         ];
 
         home = {
-          pointerCursor.enable = true;
-
           sessionVariables = {
             BROWSER = "firefox";
             TERMINAL = "kitty";

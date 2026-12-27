@@ -2,7 +2,7 @@
 
 {
   imports = [
-    inputs.self.homeManagerModules.profile-harsh
+    inputs.self.homeModules.profile-harsh
   ];
 
   home = {

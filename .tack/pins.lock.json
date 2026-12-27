@@ -1,6 +1,5 @@
 {
   "$declared": {
-    "base16": "github:SenchoPens/base16.nix?rev=75ed5e5e3fce37df22e49125181fa37899c3ccd6",
     "catppuccin": "github:catppuccin/nix",
     "flake-parts": "github:hercules-ci/flake-parts",
     "git-hooks": "github:cachix/git-hooks.nix",
@@ -12,18 +11,8 @@
     "noctalia": "github:noctalia-dev/noctalia-shell",
     "nur": "github:nix-community/NUR",
     "spicetify": "github:Gerg-L/spicetify-nix",
-    "stylix": "github:danth/stylix",
     "umbriel": "github:noctalia-dev/umbriel",
     "wallpapers": "github:007HSingh/wallpapers"
-  },
-  "base16": {
-    "type": "github",
-    "owner": "SenchoPens",
-    "repo": "base16.nix",
-    "rev": "75ed5e5e3fce37df22e49125181fa37899c3ccd6",
-    "narHash": "sha256-qcMhnL7aGAuFuutH4rq9fvAhCpJWVHLcHVZLtPctPlo=",
-    "lastModified": 1755819240,
-    "public": true
   },
   "catppuccin": {
     "type": "github",
@@ -122,15 +111,6 @@
     "rev": "b2b934c6e904ef3dfb7096f5f3be625f5fe579f5",
     "narHash": "sha256-G25JXSMhw4XQcTREh7YWob7jAt6KvJ2tV8obz+8WPeQ=",
     "lastModified": 1798369371,
-    "public": true
-  },
-  "stylix": {
-    "type": "github",
-    "owner": "danth",
-    "repo": "stylix",
-    "rev": "f65f62832a895a0c7afa81181a163d285aaf3e0f",
-    "narHash": "sha256-j/0VCMiaN/01tORrX7CgsgxLvVM01P1Xoo53jpFWpKg=",
-    "lastModified": 1798307603,
     "public": true
   },
   "umbriel": {

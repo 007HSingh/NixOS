@@ -33,13 +33,6 @@ url = "gh:cachix/git-hooks.nix"
 [inputs.spicetify]
 url = "gh:Gerg-L/spicetify-nix"
 
-[inputs.base16]
-url = "gh:SenchoPens/base16.nix?rev=75ed5e5e3fce37df22e49125181fa37899c3ccd6"
-[inputs.stylix]
-url = "gh:danth/stylix"
-[inputs.stylix.follows]
-base16 = "base16"
-
 [inputs.noctalia]
 url = "noctalia:noctalia-shell"
 exclude_follow = ["nixpkgs"]

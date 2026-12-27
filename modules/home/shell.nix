@@ -15,14 +15,6 @@ in
     lib.mkMerge [
       # shell
       {
-        stylix.targets = {
-          kitty.enable = false;
-          bat.enable = false;
-          lazygit.enable = false;
-          starship.enable = false;
-          fzf.enable = false;
-        };
-
         programs = {
           zsh = {
             enable = true;
@@ -442,8 +434,6 @@ in
       }
       # utilities
       {
-        stylix.targets.btop.enable = false;
-
         catppuccin = {
           eza = {
             enable = true;

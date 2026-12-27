@@ -2,6 +2,7 @@
   lib,
   config,
   inputs,
+  pkgs,
   flakePath,
   ...
 }:
@@ -9,12 +10,12 @@
 let
   cfg = config.modules.home.desktop;
   dotfiles = "${flakePath}/dotfiles";
-  # Keep the checked-in config editable without rebuilding Home Manager.
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
     nvim = "neovim";
     umbriel = "umbriel";
     luciole = "luciole";
+    noctalia = "noctalia";
   };
 in
 {
@@ -28,11 +29,17 @@ in
     lib.mkMerge [
       # noctalia
       {
-        stylix.targets.noctalia.enable = false;
-
         programs.noctalia.enable = true;
-
-        xdg.configFile."noctalia/config.toml".source = create_symlink "${dotfiles}/noctalia/config.toml";
+      }
+      # cursor
+      {
+        home.pointerCursor = {
+          enable = true;
+          package = pkgs.catppuccin-cursors.mochaMauve;
+          name = "catppuccin-mocha-mauve-cursors";
+          size = 24;
+          gtk.enable = true;
+        };
       }
       # xdg
       {

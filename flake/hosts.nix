@@ -8,7 +8,6 @@ let
       hostname,
       system ? "x86_64-linux",
       users ? [ ],
-      # Override when the repo is elsewhere or no user is supplied.
       flakePath ? "/home/${builtins.head users}/nixos-config",
     }:
     let
@@ -22,8 +21,6 @@ let
         ../hosts/${hostname}
 
         inputs.self.nixosModules.all
-
-        inputs.stylix.nixosModules.stylix
 
         inputs.catppuccin.nixosModules.catppuccin
 
@@ -40,7 +37,7 @@ let
                 name = username;
                 value = {
                   imports = [
-                    inputs.self.homeManagerModules.all
+                    inputs.self.homeModules.all
 
                     ../users/${username}.nix
 
@@ -63,7 +60,7 @@ in
       profile-predator = profiles.predator;
     };
 
-    homeManagerModules = {
+    homeModules = {
       all = inputs.import-tree ../modules/home;
       profile-harsh = profiles.harsh;
     };
