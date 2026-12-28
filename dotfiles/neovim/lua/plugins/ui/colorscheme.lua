@@ -8,6 +8,13 @@ return {
 			flavour = "mocha",
 			term_colors = true,
 			transparent_background = false,
+			styles = {
+				comments = { "italic" },
+				conditionals = { "italic" },
+				keywords = { "italic" },
+				loops = { "italic" },
+				booleans = { "italic" },
+			},
 			custom_highlights = function(colors)
 				local highlights = {
 					NvimTreeGitNewIcon = { fg = colors.green },
