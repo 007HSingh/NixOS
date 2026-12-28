@@ -32,7 +32,6 @@ let
       bash
       c
       cpp
-      comment
       dockerfile
       go
       java
@@ -210,16 +209,15 @@ in
         marksman
         taplo
         typescript-language-server
-        lemminx
         (pkgs.callPackage ../../pkgs/kotlin-lsp.nix { })
 
         nixfmt
         stylua
         shfmt
-        kdlfmt
         ruff
         prettier
         google-java-format
+        ktfmt
         luajitPackages.luacheck
         shellcheck
         markdownlint-cli2

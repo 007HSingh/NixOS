@@ -126,6 +126,10 @@ in
           postman
         ];
       }
+      # memory
+      {
+        zramSwap.enable = true;
+      }
       # programs
       {
         programs = {
