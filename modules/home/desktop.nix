@@ -41,6 +41,16 @@ in
           gtk.enable = true;
         };
       }
+      # icons
+      {
+        gtk.enable = true;
+
+        catppuccin.gtk.icon = {
+          enable = true;
+          flavor = "mocha";
+          accent = "mauve";
+        };
+      }
       # xdg
       {
         xdg = {
