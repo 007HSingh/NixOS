@@ -14,12 +14,12 @@ let
   configs = {
     nvim = "neovim";
     umbriel = "umbriel";
-    luciole = "luciole";
   };
 in
 {
   imports = [
     inputs.noctalia.homeModules.default
+    inputs.luciole.homeModules.default
   ];
 
   options.modules.home.desktop.enable = lib.mkEnableOption "desktop shell and XDG config";
@@ -260,6 +260,20 @@ in
                 };
               };
             };
+          };
+        };
+      }
+      # luciole
+      {
+        programs.luciole = {
+          enable = true;
+
+          settings.browser = {
+            view_mode = "miller";
+            density = "comfortable";
+            corner_radius_scale = 1.5;
+            background_opacity = 0.92;
+            show_close_buttons = false;
           };
         };
       }
