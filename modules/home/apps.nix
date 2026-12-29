@@ -74,6 +74,7 @@ in
 
               "sidebar.verticalTabs" = true;
               "browser.tabs.drawInTitlebar" = true;
+              "signon.rememberSignons" = false;
             };
 
             userChrome = ''
