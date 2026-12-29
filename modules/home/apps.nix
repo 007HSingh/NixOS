@@ -37,6 +37,7 @@ in
               ublock-origin
               darkreader
               stylus
+              keepassxc-browser
             ];
 
             search = {
@@ -89,6 +90,19 @@ in
               scrollbar thumb:hover { background-color: #7f849c !important; }
               scrollbar track        { background-color: transparent !important; }
             '';
+          };
+        };
+      }
+      # passwords
+      {
+        programs.keepassxc = {
+          enable = true;
+          settings = {
+            GUI.ApplicationTheme = "dark";
+            Browser = {
+              Enabled = true;
+              UpdateBinaryPath = false;
+            };
           };
         };
       }

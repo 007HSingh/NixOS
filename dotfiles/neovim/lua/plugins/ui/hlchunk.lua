@@ -67,6 +67,25 @@ return {
 
 			require("hlchunk").setup(build_config(get_palette()))
 
+			vim.api.nvim_create_autocmd("WinScrolled", {
+				group = vim.api.nvim_create_augroup("HlchunkUnfocused", { clear = true }),
+				callback = function()
+					for key, changes in pairs(vim.v.event) do
+						local winid = tonumber(key)
+						if
+							winid
+							and changes.topline ~= 0
+							and winid ~= vim.api.nvim_get_current_win()
+							and vim.api.nvim_win_is_valid(winid)
+						then
+							vim.api.nvim_win_call(winid, function()
+								vim.api.nvim_exec_autocmds("User", { pattern = "WinScrolledY", modeline = false })
+							end)
+						end
+					end
+				end,
+			})
+
 			vim.api.nvim_create_autocmd("ColorScheme", {
 				group = vim.api.nvim_create_augroup("HlchunkRecolor", { clear = true }),
 				callback = function()
@@ -76,3 +95,4 @@ return {
 		end,
 	},
 }
+
