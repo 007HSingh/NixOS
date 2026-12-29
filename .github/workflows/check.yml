@@ -14,4 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
+      - name: Materialize patched pins
+        run: nix-build .tack -A _patched -o .tack/patched
       - run: nix flake check --print-build-logs

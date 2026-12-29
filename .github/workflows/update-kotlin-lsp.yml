@@ -49,6 +49,10 @@ jobs:
           hash=$(nix store prefetch-file --json "$url" | jq -r .hash)
           sed -i "s|version = \".*\";|version = \"$VERSION\";|; s|hash = \".*\";|hash = \"$hash\";|" "$FILE"
 
+      - name: Materialize patched pins
+        if: steps.release.outputs.latest
+        run: nix-build .tack -A _patched -o .tack/patched
+
       - name: Build the package
         if: steps.release.outputs.latest
         run: |

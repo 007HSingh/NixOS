@@ -28,6 +28,8 @@ jobs:
             extra-substituters = https://nix-community.cachix.org https://noctalia.cachix.org
             extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
       - run: nix run nixpkgs#tack -- update
+      - name: Materialize patched pins
+        run: nix-build .tack -A _patched -o .tack/patched
       - run: nix flake check --print-build-logs
       - name: Open or refresh the pull request
         id: pr
